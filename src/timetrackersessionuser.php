@@ -11,6 +11,12 @@ if (!isset($_COOKIE['PHPSESSID'])) {
     //no session id cookie
     die('Not logged into timetacker (no session id)');
 }
+//the characters that PHP uses in a session id
+if (!is_string($_COOKIE['PHPSESSID'])
+    || !preg_match('/^[a-zA-Z0-9,-]+$/D', $_COOKIE['PHPSESSID'])
+) {
+    die('Not logged into timetacker (invalid session id)');
+}
 $files = glob(__DIR__ . '/../../app/cache/*/sessions/sess_' . $_COOKIE['PHPSESSID']);
 if (!count($files)) {
     //no session file
